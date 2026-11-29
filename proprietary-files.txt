@@ -49,9 +49,6 @@ vendor/firmware/crbtfw21.tlv
 vendor/firmware/crnv21.bin
 
 # CAS
-vendor/bin/hw/android.hardware.cas@1.2-service
-vendor/etc/init/android.hardware.cas@1.2-service.rc:vendor/etc/init/android.hardware.cas@1.2-service-samsung.rc
-vendor/etc/vintf/manifest/android.hardware.cas@1.2-service.xml:vendor/etc/vintf/manifest/android.hardware.cas@1.2-service-samsung.xml
 
 # DRM (QSEECOM / TEE)
 vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service
@@ -207,7 +204,6 @@ vendor/firmware/ipa_fws.elf
 vendor/firmware/ipa_fws.mdt
 
 # Keymaster
-vendor/bin/sec_nvm
 vendor/lib64/libkeymaster_helper.so
 vendor/lib64/libskeymaster4device.so
 vendor/lib64/libspcom.so
@@ -260,7 +256,6 @@ vendor/lib64/libqdi.so
 vendor/lib64/libqmi.so
 vendor/lib64/libqmi_client_helper.so
 vendor/lib64/libqmi_client_qmux.so
-vendor/lib64/libqmiextservices.so
 vendor/lib64/libqmiservices-sem-ext.so
 vendor/lib64/libqmiservices.so
 vendor/lib64/libril_sem.so
@@ -318,49 +313,26 @@ vendor/firmware/wlanmdsp.mbn
 
 # Sensors (configs)
 vendor/etc/sensors/config/ak991x_dri_0.json
-vendor/etc/sensors/config/lsm6dso_0.json
-vendor/etc/sensors/config/lsm6dso_0_8g.json
 vendor/etc/sensors/config/msmnile_ak991x_0.json
-vendor/etc/sensors/config/msmnile_ak991x_1.json
-vendor/etc/sensors/config/msmnile_ak991x_2.json
-vendor/etc/sensors/config/msmnile_ak991x_6.json
-vendor/etc/sensors/config/msmnile_lsm6dso_0.json
-vendor/etc/sensors/config/msmnile_lsm6dso_1.json
-vendor/etc/sensors/config/msmnile_lsm6dso_4.json
 vendor/etc/sensors/config/msmnile_power_0.json
-vendor/etc/sensors/config/msmnile_qrd_lsm6dso_0.json
-vendor/etc/sensors/config/msmnile_veml3328_0.json
-vendor/etc/sensors/config/pah_8011_0_platform.ppg_enable_ex_1.json
-vendor/etc/sensors/config/pah_8011_0_platform.ppg_enable_ex_2.json
 vendor/etc/sensors/config/sns_amd.json
 vendor/etc/sensors/config/sns_amd_sw_disabled.json
 vendor/etc/sensors/config/sns_amd_sw_enabled.json
-vendor/etc/sensors/config/sns_basic_gestures.json
-vendor/etc/sensors/config/sns_bring_to_ear.json
 vendor/etc/sensors/config/sns_ccd.json
 vendor/etc/sensors/config/sns_cm.json
 vendor/etc/sensors/config/sns_dae.json
-vendor/etc/sensors/config/sns_device_orient.json
 vendor/etc/sensors/config/sns_diag_filter.json
-vendor/etc/sensors/config/sns_distance_bound.json
-vendor/etc/sensors/config/sns_dpc.json
-vendor/etc/sensors/config/sns_facing.json
 vendor/etc/sensors/config/sns_fmv.json
 vendor/etc/sensors/config/sns_geomag_rv.json
 vendor/etc/sensors/config/sns_gyro_cal.json
 vendor/etc/sensors/config/sns_hw_revision.json
 vendor/etc/sensors/config/sns_mag_cal.json
-vendor/etc/sensors/config/sns_multishake.json
-vendor/etc/sensors/config/sns_pedometer.json
 vendor/etc/sensors/config/sns_rmd.json
 vendor/etc/sensors/config/sns_rotv.json
 vendor/etc/sensors/config/sns_smd.json
 vendor/etc/sensors/config/sns_tilt.json
 vendor/etc/sensors/config/sns_tilt_sw_disabled.json
 vendor/etc/sensors/config/sns_tilt_sw_enabled.json
-vendor/etc/sensors/config/sns_tilt_to_wake.json
-vendor/etc/sensors/config/sns_wrist_pedo.json
-vendor/etc/sensors/config/veml3328_0.json
 
 # Init scripts
 vendor/bin/init.class_main.sh

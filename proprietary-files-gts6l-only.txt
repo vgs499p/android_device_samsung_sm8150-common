@@ -1,0 +1,31 @@
+# Entries moved out of proprietary-files.txt because the r5q vendor image
+# (G770FXXS9HXA1) does not have them. A gts6l build from this branch needs them
+# in device/samsung/gts6l/proprietary-files.txt.
+vendor/bin/hw/android.hardware.cas@1.2-service
+vendor/etc/init/android.hardware.cas@1.2-service.rc:vendor/etc/init/android.hardware.cas@1.2-service-samsung.rc
+vendor/etc/vintf/manifest/android.hardware.cas@1.2-service.xml:vendor/etc/vintf/manifest/android.hardware.cas@1.2-service-samsung.xml
+vendor/bin/sec_nvm
+vendor/lib64/libqmiextservices.so
+vendor/etc/sensors/config/lsm6dso_0.json
+vendor/etc/sensors/config/lsm6dso_0_8g.json
+vendor/etc/sensors/config/msmnile_ak991x_1.json
+vendor/etc/sensors/config/msmnile_ak991x_2.json
+vendor/etc/sensors/config/msmnile_ak991x_6.json
+vendor/etc/sensors/config/msmnile_lsm6dso_0.json
+vendor/etc/sensors/config/msmnile_lsm6dso_1.json
+vendor/etc/sensors/config/msmnile_lsm6dso_4.json
+vendor/etc/sensors/config/msmnile_qrd_lsm6dso_0.json
+vendor/etc/sensors/config/msmnile_veml3328_0.json
+vendor/etc/sensors/config/pah_8011_0_platform.ppg_enable_ex_1.json
+vendor/etc/sensors/config/pah_8011_0_platform.ppg_enable_ex_2.json
+vendor/etc/sensors/config/sns_basic_gestures.json
+vendor/etc/sensors/config/sns_bring_to_ear.json
+vendor/etc/sensors/config/sns_device_orient.json
+vendor/etc/sensors/config/sns_distance_bound.json
+vendor/etc/sensors/config/sns_dpc.json
+vendor/etc/sensors/config/sns_facing.json
+vendor/etc/sensors/config/sns_multishake.json
+vendor/etc/sensors/config/sns_pedometer.json
+vendor/etc/sensors/config/sns_tilt_to_wake.json
+vendor/etc/sensors/config/sns_wrist_pedo.json
+vendor/etc/sensors/config/veml3328_0.json

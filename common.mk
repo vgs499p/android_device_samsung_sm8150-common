@@ -23,7 +23,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call soong_config_set,rfs,mpss_firmware_symlink_target,firmware-modem)
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
-# Partitions (dynamic partitions in the stock SYSTEM partition, non-A/B)
+# Partitions (dynamic partitions, non-A/B; layout in BoardConfigCommon.mk)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
@@ -217,8 +217,15 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
     frameworks/native/data/etc/android.software.sip.voip.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.sip.voip.xml \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
-    frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml \
+    frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
+
+ifeq ($(TARGET_IS_TABLET),true)
+PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
+else
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
+endif
 
 ifneq ($(TARGET_IS_WIFI-ONLY),true)
 PRODUCT_COPY_FILES += \
@@ -251,10 +258,12 @@ endif
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.samsung-multihal
 
-# S Pen
+# S Pen (only the tablets in this family have one)
+ifeq ($(TARGET_IS_TABLET),true)
 PRODUCT_PACKAGES += \
     SPenActions \
     vendor.samsung.hardware.spen-service
+endif
 
 # Thermal (configured per device in /vendor/etc/thermal_info_config.json)
 PRODUCT_PACKAGES += \

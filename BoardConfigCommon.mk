@@ -157,13 +157,18 @@ TARGET_USERIMAGES_USE_F2FS := true
 
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
 
-# Dynamic partitions in the stock SYSTEM partition only, like
-# exynos9820-common: the metadata device is system, so the build uses it as
-# the only super block device and adds androidboot.super_partition=system. A retrofit
-# super on a single block device is not supported by the release tools (lpmake writes a
-# single file where build_super_image expects split images). The stock VENDOR partition
-# is not used. The device BoardConfig sets the size; the group gets "super - 4 MiB".
+# Devices that launched with Android 9 (gts6l) have no super partition: dynamic
+# partitions live in the stock SYSTEM partition only, like exynos9820-common. The
+# metadata device is system, so the build uses it as the only super block device and
+# adds androidboot.super_partition=system. A retrofit super on a single block device is
+# not supported by the release tools (lpmake writes a single file where
+# build_super_image expects split images). The stock VENDOR partition is not used.
+# Devices that launched with Android 10 (r5q) have a real super partition and set
+# TARGET_SAMSUNG_HAS_SUPER_PARTITION := true before including this file.
+# The device BoardConfig sets the size; the group gets "super - 4 MiB".
+ifneq ($(TARGET_SAMSUNG_HAS_SUPER_PARTITION),true)
 BOARD_SUPER_PARTITION_METADATA_DEVICE := system
+endif
 BOARD_SUPER_PARTITION_GROUPS := samsung_dynamic_partitions
 BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext product vendor odm
 # BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE is set in the device BoardConfig.mk

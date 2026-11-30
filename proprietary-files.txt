@@ -364,3 +364,18 @@ vendor/etc/floating_feature.xml
 vendor/etc/gpfspath_oem_config.xml
 vendor/etc/mtu-conf.xml
 vendor/etc/pdpcnt-conf.xml
+
+# Needed by common blobs on r5q (G770FXXS9HXA1): liboemcrypto, libsec-ril
+vendor/lib/libminkdescriptor.so
+vendor/lib/libminksocket.so
+vendor/lib/libqcbor.so
+vendor/lib/libtrustedapploader.so
+vendor/lib64/libminkdescriptor.so
+vendor/lib64/libminksocket.so
+vendor/lib64/libqcbor.so
+vendor/lib64/libtrustedapploader.so
+vendor/lib64/libSemDataProps.so
+vendor/lib64/libSemTelephonyProps.so
+vendor/lib64/libqmiservices-ext.so
+vendor/lib/libprotobuf-cpp-full-3.9.1.so
+vendor/lib64/libprotobuf-cpp-full-3.9.1.so

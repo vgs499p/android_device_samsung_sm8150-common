@@ -377,5 +377,3 @@ vendor/lib64/libtrustedapploader.so
 vendor/lib64/libSemDataProps.so
 vendor/lib64/libSemTelephonyProps.so
 vendor/lib64/libqmiservices-ext.so
-vendor/lib/libprotobuf-cpp-full-3.9.1.so
-vendor/lib64/libprotobuf-cpp-full-3.9.1.so

@@ -203,7 +203,8 @@ ENABLE_VENDOR_RIL_SERVICE := true
 VENDOR_SECURITY_PATCH := 2023-08-01
 
 # SEPolicy
-include device/lineage/sepolicy/libion/sepolicy.mk
+# libion policy is its own directory from LineageOS 24.0 on
+include $(wildcard device/lineage/sepolicy/libion/sepolicy.mk)
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor

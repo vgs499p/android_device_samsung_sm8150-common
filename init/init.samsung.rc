@@ -246,3 +246,8 @@ on property:sys.boot_completed=1
 
 on property:vendor.chre.enabled=0
    stop chre
+
+# Optical under-display fingerprint (r5q): let the touchscreen report touches on
+# the sensor area, so the fingerprint HAL gets finger down/up events.
+on init && property:ro.vendor.fingerprint.type=udfps_optical
+    write /sys/class/sec/tsp/cmd "fod_enable,1,1,0"

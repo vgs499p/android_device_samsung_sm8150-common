@@ -251,3 +251,15 @@ on property:vendor.chre.enabled=0
 # the sensor area, so the fingerprint HAL gets finger down/up events.
 on init && property:ro.vendor.fingerprint.type=udfps_optical
     write /sys/class/sec/tsp/cmd "fod_enable,1,1,0"
+
+# NXP NFC controller power (only present on devices with NFC, e.g. r5q),
+# stepped up in three stages as the stock init.nfc.samsung.rc does
+on late-init
+    write /sys/class/nfc_sec/pvdd "1"
+
+on post-fs-data
+    write /sys/class/nfc_sec/pvdd "2"
+    mkdir /data/vendor/nfc 0770 nfc nfc
+
+on boot
+    write /sys/class/nfc_sec/pvdd "3"
